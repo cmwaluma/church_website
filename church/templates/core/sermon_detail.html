@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sermon: {{ sermon.title }} | ACK St. Agnes Zebra Parish{% endblock %}
+
+{% block content %}
+<main class="main-content">
+    <div class="page-head" data-bg-image="{% static 'images/page-head-1.jpg' %}">
+        <div class="container">
+            <h2 class="page-title">{{ sermon.title }}</h2>
+        </div>
+    </div>
+
+    <div class="fullwidth-block">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8">
+                    {% if sermon.thumbnail %}
+                    <img src="{{ sermon.thumbnail.url }}" alt="{{ sermon.title }}" class="sermon-featured-image" style="width: 100%; margin-bottom: 20px;">
+                    {% endif %}
+
+                    {% if sermon.preacher %}
+                    <p class="preacher"><strong>Preacher:</strong> {{ sermon.preacher.name }}</p>
+                    {% endif %}
+                    
+                    {% if sermon.bible_reference %}
+                    <p class="bible-ref"><i class="fa fa-book"></i> <strong>Bible Reference:</strong> {{ sermon.bible_reference }}</p>
+                    {% endif %}
+
+                    <p class="date"><i class="fa fa-calendar"></i> <strong>Date:</strong> {{ sermon.date_preached|date:"F j, Y" }}</p>
+
+                    <div class="sermon-description">
+                        {{ sermon.description|linebreaks }}
+                    </div>
+
+                    {% if sermon.video_url or sermon.audio_file %}
+                    <div class="sermon-media" style="margin: 30px 0;">
+                        <h3>Multimedia</h3>
+                        {% if sermon.video_url %}
+                        <div style="margin-bottom: 15px;">
+                            <a href="{{ sermon.video_url }}" class="button" target="_blank">
+                                <i class="fa fa-video-camera"></i> Watch Full Sermon
+                            </a>
+                        </div>
+                        {% endif %}
+                        {% if sermon.audio_file %}
+                        <div>
+                            <p><strong>Audio Sermon</strong></p>
+                            <audio controls style="width: 100%;">
+                                <source src="{{ sermon.audio_file.url }}" type="audio/mpeg">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="col-md-4">
+                    <div class="sidebar">
+                        <div class="sidebar-widget">
+                            <h3>About This Sermon</h3>
+                            <ul>
+                                <li><strong>Views:</strong> {{ sermon.views }}</li>
+                                <li><strong>Preacher:</strong> {% if sermon.preacher %}<a href="#">{{ sermon.preacher.name }}</a>{% else %}Unknown{% endif %}</li>
+                                <li><strong>Date:</strong> {{ sermon.date_preached|date:"M d, Y" }}</li>
+                            </ul>
+                        </div>
+
+                        <div class="sidebar-widget" style="margin-top: 20px;">
+                            <h3>Support Us</h3>
+                            <p>Help us continue spreading God's word through our ministry.</p>
+                            <a href="{% url 'donation' %}" class="button">Make a Donation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

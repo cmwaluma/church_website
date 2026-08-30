@@ -1,0 +1,281 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Church Families | ACK St. Agnes Zebra Parish{% endblock %}
+
+{% block content %}
+<main class="main-content">
+    <div class="page-head hero-enhanced" data-bg-image="{% static 'images/page-head-1.jpg' %}">
+        <div class="container">
+            <div class="hero-content-enhanced">
+                <h2 class="page-title hero-title-enhanced">Our Families</h2>
+                <p class="hero-subtitle-enhanced">The heart of our parish community. Meet the wonderful families that make our church home and discover the warmth of Christian fellowship.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="fullwidth-block" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 80px 0;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="families-section">
+                        <div class="section-intro" style="text-align: center; margin-bottom: 50px;">
+                            <h2 class="section-title section-title-enhanced">Church Community</h2>
+                            <p style="color: #7f8c8d; font-size: 1.1rem; line-height: 1.6; max-width: 600px; margin: 0 auto;">
+                                Our parish is blessed with wonderful families who are the heart of our community. Each family brings unique gifts and talents that enrich our worship and fellowship.
+                            </p>
+                        </div>
+
+                        <div class="families-grid">
+                            {% for family in families %}
+                            <div class="family-card-enhanced modern-card" style="margin-bottom: 30px;">
+                                <div class="family-header" style="display: flex; align-items: center; margin-bottom: 20px;">
+                                    <div class="family-avatar" style="width: 60px; height: 60px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; font-weight: bold; margin-right: 20px;">
+                                        {{ family.name|slice:":1"|upper }}
+                                    </div>
+                                    <div class="family-info">
+                                        <h3 style="color: #2c3e50; margin: 0; font-size: 1.4rem;">{{ family.name }}</h3>
+                                        <p style="color: #667eea; margin: 5px 0 0 0; font-weight: 600;">
+                                            <i class="fa fa-user" style="margin-right: 5px;"></i>
+                                            {{ family.head_of_family.first_name }} {{ family.head_of_family.last_name }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="family-details" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                                    <div class="detail-item">
+                                        <i class="fa fa-map-marker" style="color: #667eea; margin-right: 8px;"></i>
+                                        <span style="color: #7f8c8d;">{{ family.address }}</span>
+                                    </div>
+                                    {% if family.phone %}
+                                    <div class="detail-item">
+                                        <i class="fa fa-phone" style="color: #667eea; margin-right: 8px;"></i>
+                                        <a href="tel:{{ family.phone }}" style="color: #667eea; text-decoration: none;">{{ family.phone }}</a>
+                                    </div>
+                                    {% endif %}
+                                    {% if family.email %}
+                                    <div class="detail-item">
+                                        <i class="fa fa-envelope" style="color: #667eea; margin-right: 8px;"></i>
+                                        <a href="mailto:{{ family.email }}" style="color: #667eea; text-decoration: none;">{{ family.email }}</a>
+                                    </div>
+                                    {% endif %}
+                                    <div class="detail-item">
+                                        <i class="fa fa-users" style="color: #667eea; margin-right: 8px;"></i>
+                                        <span style="color: #7f8c8d;">{{ family.members.count }} Family Members</span>
+                                    </div>
+                                </div>
+
+                                <div class="family-members">
+                                    <h4 style="color: #2c3e50; margin-bottom: 15px; font-size: 1.1rem;">
+                                        <i class="fa fa-heart" style="color: #f093fb; margin-right: 8px;"></i>
+                                        Family Members
+                                    </h4>
+                                    <div class="members-grid">
+                                        {% for member in family.members.all %}
+                                        <div class="member-item" style="display: flex; align-items: center; padding: 8px 12px; background: #f8f9fa; border-radius: 20px; margin: 4px; font-size: 0.9rem;">
+                                            <div class="member-avatar" style="width: 32px; height: 32px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin-right: 10px; font-size: 14px;">
+                                                {{ member.first_name|slice:":1"|upper }}
+                                            </div>
+                                            <div class="member-info">
+                                                <span style="font-weight: 600; color: #2c3e50;">{{ member.first_name }} {{ member.last_name }}</span>
+                                                {% if member.is_active %}
+                                                <span style="color: #27ae60; font-size: 12px; margin-left: 8px;">
+                                                    <i class="fa fa-circle"></i> Active
+                                                </span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+                                <div class="family-actions" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #f0f0f0;">
+                                    <button class="button secondary" style="margin-right: 10px;" onclick="alert('Family profile feature coming soon!')">
+                                        <i class="fa fa-eye"></i>
+                                        View Profile
+                                    </button>
+                                    <button class="button" onclick="alert('Connect feature coming soon!')">
+                                        <i class="fa fa-handshake"></i>
+                                        Connect
+                                    </button>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <div class="modern-card" style="text-align: center; padding: 60px;">
+                                <div style="font-size: 64px; color: #e1e8ed; margin-bottom: 20px;">
+                                    <i class="fa fa-users"></i>
+                                </div>
+                                <h3 style="color: #2c3e50; margin-bottom: 15px;">No Families Registered</h3>
+                                <p style="color: #7f8c8d; margin-bottom: 30px;">Be the first to join our parish family community!</p>
+                                <a href="{% url 'contact' %}" class="button">
+                                    <i class="fa fa-plus"></i>
+                                    Join Our Community
+                                </a>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Community Stats -->
+                        <div class="community-stats" style="margin-top: 60px;">
+                            <div class="modern-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center;">
+                                <h3 style="color: white; margin-bottom: 20px;"><i class="fa fa-chart-line"></i> Our Growing Community</h3>
+                                <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px;">
+                                    <div class="stat-item">
+                                        <div class="stat-number" style="font-size: 2.5rem; font-weight: 700; margin-bottom: 5px;">{{ families|length }}</div>
+                                        <div class="stat-label" style="opacity: 0.9;">Registered Families</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number" style="font-size: 2.5rem; font-weight: 700; margin-bottom: 5px;">
+                                            {% widthratio families|length 1 3 %}
+                                        </div>
+                                        <div class="stat-label" style="opacity: 0.9;">Children</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-number" style="font-size: 2.5rem; font-weight: 700; margin-bottom: 5px;">5+</div>
+                                        <div class="stat-label" style="opacity: 0.9;">Years Together</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="families-sidebar">
+                        <!-- Family Ministries -->
+                        <div class="modern-card" style="margin-bottom: 25px;">
+                            <h3 style="color: #2c3e50; margin-bottom: 20px;"><i class="fa fa-home" style="color: #667eea;"></i> Family Ministries</h3>
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="margin-bottom: 12px;">
+                                    <a href="#" style="display: flex; align-items: center; color: #667eea; text-decoration: none; padding: 10px; border-radius: 8px; transition: all 0.3s ease;">
+                                        <i class="fa fa-heart" style="margin-right: 12px; width: 16px;"></i>
+                                        Marriage Enrichment
+                                    </a>
+                                </li>
+                                <li style="margin-bottom: 12px;">
+                                    <a href="#" style="display: flex; align-items: center; color: #667eea; text-decoration: none; padding: 10px; border-radius: 8px; transition: all 0.3s ease;">
+                                        <i class="fa fa-child" style="margin-right: 12px; width: 16px;"></i>
+                                        Parenting Classes
+                                    </a>
+                                </li>
+                                <li style="margin-bottom: 12px;">
+                                    <a href="#" style="display: flex; align-items: center; color: #667eea; text-decoration: none; padding: 10px; border-radius: 8px; transition: all 0.3s ease;">
+                                        <i class="fa fa-pray" style="margin-right: 12px; width: 16px;"></i>
+                                        Family Devotions
+                                    </a>
+                                </li>
+                                <li style="margin-bottom: 12px;">
+                                    <a href="#" style="display: flex; align-items: center; color: #667eea; text-decoration: none; padding: 10px; border-radius: 8px; transition: all 0.3s ease;">
+                                        <i class="fa fa-users" style="margin-right: 12px; width: 16px;"></i>
+                                        Youth Programs
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" style="display: flex; align-items: center; color: #667eea; text-decoration: none; padding: 10px; border-radius: 8px; transition: all 0.3s ease;">
+                                        <i class="fa fa-baby" style="margin-right: 12px; width: 16px;"></i>
+                                        Children's Ministry
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Support Our Families -->
+                        <div class="modern-card" style="margin-bottom: 25px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                            <h3 style="color: white; margin-bottom: 20px;"><i class="fa fa-heart"></i> Support Our Families</h3>
+                            <p style="color: rgba(255,255,255,0.9); margin-bottom: 20px;">Your generous donations help us support families and strengthen our community bonds.</p>
+                            <a href="{% url 'donation' %}" class="button secondary" style="width: 100%; text-align: center; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);">
+                                <i class="fa fa-heart"></i>
+                                Make a Donation
+                            </a>
+                        </div>
+
+                        <!-- Join Our Family -->
+                        <div class="modern-card" style="margin-bottom: 25px;">
+                            <h3 style="color: #2c3e50; margin-bottom: 20px;"><i class="fa fa-plus-circle" style="color: #667eea;"></i> Join Our Family</h3>
+                            <p style="color: #7f8c8d; margin-bottom: 20px;">We welcome new families to join our parish community. Contact us to learn more about membership and how you can get involved.</p>
+                            <div class="join-actions">
+                                <a href="{% url 'contact' %}" class="button" style="width: 100%; margin-bottom: 10px;">
+                                    <i class="fa fa-envelope"></i>
+                                    Contact Us
+                                </a>
+                                <button class="button secondary" style="width: 100%;" onclick="alert('Membership form coming soon!')">
+                                    <i class="fa fa-user-plus"></i>
+                                    Apply for Membership
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Community Gallery -->
+                        <div class="modern-card">
+                            <h3 style="color: #2c3e50; margin-bottom: 20px;"><i class="fa fa-images" style="color: #667eea;"></i> Community Moments</h3>
+                            <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                                <div style="height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">
+                                    <i class="fa fa-image"></i>
+                                </div>
+                                <div style="height: 80px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">
+                                    <i class="fa fa-users"></i>
+                                </div>
+                                <div style="height: 80px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">
+                                    <i class="fa fa-pray"></i>
+                                </div>
+                            </div>
+                            <button class="button secondary" style="width: 100%; margin-top: 15px;" onclick="alert('Photo gallery coming soon!')">
+                                <i class="fa fa-images"></i>
+                                View All Photos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<style>
+/* Families Page Specific Styles */
+.families-grid {
+    display: grid;
+    gap: 30px;
+}
+
+.family-card-enhanced:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.members-grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.detail-item i {
+    flex-shrink: 0;
+}
+
+.join-actions .button {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .family-details {
+        grid-template-columns: 1fr;
+    }
+
+    .members-grid {
+        flex-direction: column;
+    }
+
+    .member-item {
+        margin: 4px 0;
+    }
+}
+</style>
+{% endblock %}

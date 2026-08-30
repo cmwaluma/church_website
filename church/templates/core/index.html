@@ -1,0 +1,303 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | ACK St. Agnes Zebra Parish - Premium Anglican Experience{% endblock
+
+{% block hero %}
+<!-- Premium Hero Section with Glassmorphic Overlay -->
+<section class="hero-premium">
+  <div class="hero-background">
+    <div class="hero-video-placeholder"></div>
+    <div class="hero-overlay"></div>
+  </div>
+  
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-text-area">
+        <p class="hero-subtitle serif-font">ACK St. Agnes Zebra Parish</p>
+        <h1 class="hero-title serif-font">A Sacred Space for Community, Faith & Tradition</h1>
+        <p class="hero-description sans-font">Welcome to an Anglican sanctuary dedicated to spiritual growth, sacred liturgy, and vibrant community life.</p>
+        
+        <div class="hero-actions">
+          <a href="#" class="cta-button primary-btn sans-font">
+            <i class="fa fa-play-circle"></i> Join Sunday Stream
+          </a>
+          <a href="{% url 'events' %}" class="cta-button secondary-btn sans-font">
+            <i class="fa fa-calendar"></i> Plan Your Visit
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Info Glass Card -->
+  <div class="container">
+    <div class="quick-info-bar glass-card">
+      <div class="quick-info-item">
+        <div class="info-icon">
+          <i class="fa fa-clock-o"></i>
+        </div>
+        <div class="info-content">
+          <h4 class="sans-font">Service Times</h4>
+          <p>8:00 AM Holy Communion • 10:30 AM Choral Eucharist</p>
+        </div>
+      </div>
+      
+      <div class="quick-info-item">
+        <div class="info-icon">
+          <i class="fa fa-map-marker"></i>
+        </div>
+        <div class="info-content">
+          <h4 class="sans-font">Location</h4>
+          <p>Zebra, Nairobi • <a href="#" class="gold-link">View on Map</a></p>
+        </div>
+      </div>
+      
+      <div class="quick-info-item">
+        <div class="info-icon">
+          <i class="fa fa-cross"></i>
+        </div>
+        <div class="info-content">
+          <h4 class="sans-font">Liturgical Season</h4>
+          <p><span class="liturgical-badge">Advent</span> Awaiting the Coming</p>
+        </div>
+      </div>
+      
+      <div class="quick-info-item">
+        <div class="info-icon">
+          <i class="fa fa-bell"></i>
+        </div>
+        <div class="info-content">
+          <h4 class="sans-font">Live Services</h4>
+          <p><span class="live-indicator">● LIVE</span> Sunday 10:30 AM</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<main class="main-content-premium">
+  <!-- Anglican Features Section -->
+  <section class="section-premium liturgical-hub">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title serif-font">Spiritual Resources & Liturgy</h2>
+        <p class="section-subtitle sans-font">Access the Book of Common Prayer, Daily Office, and sacred readings</p>
+      </div>
+
+      <div class="liturgical-cards-grid">
+        <div class="glass-card liturgical-card">
+          <div class="card-icon">
+            <i class="fa fa-sun-o"></i>
+          </div>
+          <h3 class="serif-font">Morning Prayer</h3>
+          <p class="sans-font">Begin your day with traditional morning devotions from the Book of Common Prayer.</p>
+          <a href="#" class="learn-more-link">Access Morning Prayer <i class="fa fa-arrow-right"></i></a>
+        </div>
+
+        <div class="glass-card liturgical-card">
+          <div class="card-icon">
+            <i class="fa fa-moon-o"></i>
+          </div>
+          <h3 class="serif-font">Evening Prayer</h3>
+          <p class="sans-font">Reflect and give thanks with our evening liturgy and sacred readings.</p>
+          <a href="#" class="learn-more-link">Access Evening Prayer <i class="fa fa-arrow-right"></i></a>
+        </div>
+
+        <div class="glass-card liturgical-card">
+          <div class="card-icon">
+            <i class="fa fa-book"></i>
+          </div>
+          <h3 class="serif-font">Daily Lectionary</h3>
+          <p class="sans-font">Meditate on Scripture with our daily lectionary readings and reflections.</p>
+          <a href="#" class="learn-more-link">View Today's Reading <i class="fa fa-arrow-right"></i></a>
+        </div>
+
+        <div class="glass-card liturgical-card">
+          <div class="card-icon">
+            <i class="fa fa-heart"></i>
+          </div>
+          <h3 class="serif-font">Prayer Wall</h3>
+          <p class="sans-font">Share your prayer requests with our congregation. Private or public submission.</p>
+          <a href="#" class="learn-more-link">Submit Prayer <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parish News & Announcements Section -->
+  <section class="section-premium announcements-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title serif-font">Parish News & Announcements</h2>
+        <p class="section-subtitle sans-font">Stay connected with important updates from our community</p>
+      </div>
+
+      <div class="news-grid">
+        {% for announcement in announcements %}
+        <div class="glass-card news-card-premium">
+          <div class="news-image-container">
+            {% if announcement.image %}
+            <img src="{{ announcement.image.url }}" alt="{{ announcement.title }}" class="news-image">
+            {% else %}
+            <div class="news-image-placeholder">
+              <i class="fa fa-newspaper-o"></i>
+            </div>
+            {% endif %}
+            <div class="news-date-badge sans-font">{{ announcement.created_at|date:"M d" }}</div>
+          </div>
+          <div class="news-content">
+            <h3 class="serif-font"><a href="{% url 'announcement' announcement.id %}">{{ announcement.title }}</a></h3>
+            <p class="news-excerpt sans-font">{{ announcement.content|truncatewords:15 }}</p>
+            <a href="{% url 'announcement' announcement.id %}" class="read-more-link sans-font">Read Full Article <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+        {% empty %}
+        <p class="no-items-message">No announcements yet. Check back soon!</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Events Section -->
+  <section class="section-premium events-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title serif-font">Upcoming Events</h2>
+        <p class="section-subtitle sans-font">Join us for worship, fellowship, and ministry opportunities</p>
+      </div>
+
+      <div class="events-grid">
+        {% for event in upcoming_events %}
+        <div class="glass-card event-card-premium">
+          <div class="event-image-container">
+            {% if event.image %}
+            <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-image">
+            {% else %}
+            <div class="event-image-placeholder">
+              <i class="fa fa-calendar"></i>
+            </div>
+            {% endif %}
+            <div class="event-category-badge">{{ event.location|truncatewords:2 }}</div>
+          </div>
+          <div class="event-content">
+            <h3 class="serif-font">{{ event.title }}</h3>
+            <div class="event-meta sans-font">
+              <p class="event-date"><i class="fa fa-calendar"></i> {{ event.date|date:"M d, Y \a\t g:i A" }}</p>
+              <p class="event-location"><i class="fa fa-map-marker"></i> {{ event.location }}</p>
+            </div>
+            <a href="{% url 'event-detail' event.id %}" class="event-cta-button sans-font">Learn More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+        {% empty %}
+        <p class="no-items-message">No upcoming events. Stay tuned!</p>
+        {% endfor %}
+      </div>
+
+      <div class="text-center" style="margin-top: 40px;">
+        <a href="{% url 'events' %}" class="view-all-button sans-font">View All Events <i class="fa fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sermon & Media Vault Section -->
+  <section class="section-premium sermons-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title serif-font">Sermon & Media Vault</h2>
+        <p class="section-subtitle sans-font">Explore our collection of sermons, teachings, and inspirational content</p>
+      </div>
+
+      <div class="sermon-filters glass-card">
+        <button class="filter-btn active sans-font" data-filter="all">All Sermons</button>
+        <button class="filter-btn sans-font" data-filter="by-speaker">By Speaker</button>
+        <button class="filter-btn sans-font" data-filter="by-series">By Series</button>
+        <button class="filter-btn sans-font" data-filter="by-date">By Date</button>
+      </div>
+
+      <div class="sermons-grid">
+        {% for sermon in sermons %}
+        <div class="glass-card sermon-card">
+          <div class="sermon-thumbnail">
+            <i class="fa fa-play-circle"></i>
+          </div>
+          <div class="sermon-info">
+            <h4 class="serif-font">{{ sermon.title }}</h4>
+            <p class="sermon-speaker sans-font">{% if sermon.preacher %}{{ sermon.preacher.name }}{% else %}Unknown Preacher{% endif %}</p>
+            <p class="sermon-date sans-font">{{ sermon.date_preached|date:"M d, Y" }}</p>
+          </div>
+        </div>
+        {% empty %}
+        <p class="no-items-message">Sermons will be available soon.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Giving & Stewardship Portal -->
+  <section class="section-premium giving-section">
+    <div class="container">
+      <div class="giving-content glass-card">
+        <div class="giving-text">
+          <h2 class="serif-font">Support Our Parish</h2>
+          <p class="sans-font">Your faithful giving helps us continue our mission of spiritual nurture and community service. Whether a tithe, offering, or special donation, every gift is a blessing.</p>
+          <div class="giving-methods">
+            <p class="sans-font"><strong>Secure giving options:</strong></p>
+            <ul class="sans-font">
+              <li><i class="fa fa-credit-card"></i> Credit Card / Debit Card</li>
+              <li><i class="fa fa-mobile"></i> M-Pesa Mobile Payment</li>
+              <li><i class="fa fa-bank"></i> Direct Bank Transfer</li>
+            </ul>
+          </div>
+        </div>
+        <div class="giving-actions">
+          <a href="{% url 'donation' %}" class="donate-primary-btn sans-font">
+            Make a Gift
+          </a>
+          <a href="#" class="setup-recurring-btn sans-font">
+            Setup Recurring Giving
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location Section -->
+  <section class="section-premium location-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title serif-font">Visit Our Sacred Space</h2>
+        <p class="section-subtitle sans-font">Find us in the heart of Nairobi's spiritual community</p>
+      </div>
+
+      <div class="location-content">
+        <div class="map-container glass-card">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.792695314088!2d36.993081674101425!3d-1.299166098688494!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f6d682507352f%3A0xdc5a92b41ac97dae!2sACK%20St.%20Agnes%20Zebra%20Church!5e0!3m2!1sen!2ske!4v1775209421886!5m2!1sen!2ske" width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="location-info">
+          <div class="glass-card info-card">
+            <h3 class="serif-font">Service Schedule</h3>
+            <ul class="sans-font service-list">
+              <li><strong>Sunday:</strong> 8:00 AM Holy Communion (BCP) • 10:30 AM Choral Eucharist</li>
+              <li><strong>Wednesday:</strong> 7:00 PM Evening Prayer</li>
+              <li><strong>Friday:</strong> 6:00 PM Compline</li>
+            </ul>
+          </div>
+
+          <div class="glass-card info-card">
+            <h3 class="serif-font">Contact Information</h3>
+            <p class="sans-font">
+              <strong>Email:</strong> <a href="mailto:info@stakagneszebra.org" class="gold-link">info@stakagneszebra.org</a><br>
+              <strong>Phone:</strong> <a href="tel:+254722123456" class="gold-link">+254 722 123 456</a><br>
+              <strong>Address:</strong> Zebra, Nairobi, Kenya
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
